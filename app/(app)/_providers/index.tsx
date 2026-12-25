@@ -1,7 +1,7 @@
 import { NextIntlClientProvider } from "next-intl"
 import { PropsWithChildren } from "react"
 import { AccountProvider } from "./AccountProvider"
-import { AccountType } from "app/_enteties/account"
+import { AccountType } from "@entities/account"
 
 interface Props {
 	account: AccountType | null

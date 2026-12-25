@@ -2,14 +2,18 @@ import type { FC, ComponentProps } from 'react'
 import { cn } from '@shared/lib/utils'
 import type { ChipColor } from '@shared/ui/Chip'
 import { Chip } from '@shared/ui/Chip'
-import type { TagPreviewType } from '@entities/tag'
+
+interface TagItem {
+  id: number
+  displayName: string
+}
 
 interface SlotProps {
   chip?: Partial<ComponentProps<typeof Chip>>
 }
 
 interface Props extends Omit<ComponentProps<'div'>, 'color'> {
-  tags: TagPreviewType[] | null | undefined
+  tags: TagItem[] | null | undefined
   color?: ChipColor
   slotProps?: SlotProps
 }

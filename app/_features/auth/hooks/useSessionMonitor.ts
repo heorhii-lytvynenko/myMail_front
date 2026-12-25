@@ -1,5 +1,5 @@
 'use client'
-import { getSessionStatus } from 'app/_enteties/auth/client'
+import { getSessionStatus } from '@entities/auth'
 import { useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import type { AppLocale } from 'i18n/locales'

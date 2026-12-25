@@ -1,1 +1,5 @@
-export { LocalizedNotFoundPage as default } from 'app/_pages/not-found'
+import { notFound } from 'next/navigation'
+
+export default function UnknownPage() {
+  notFound()
+}

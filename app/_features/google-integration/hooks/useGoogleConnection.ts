@@ -3,15 +3,15 @@ import { useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import type { AppLocale } from 'i18n/locales'
-import { errorCopy } from 'app/_features/auth/lib'
+import { errorCopy } from '@shared/lib/errors'
 import { authPath } from '@shared/lib/navigation'
-import { RequestError } from 'app/_enteties/http/client'
-import type { GoogleStatus } from 'app/_enteties/google-integration'
-import { disconnectGoogle, getGoogleAuthorizationUrl, getGoogleConnectionStatus } from 'app/_enteties/google-integration/client'
+import { RequestError } from '@shared/api'
+import { disconnectGoogle, getGoogleAuthorizationUrl, getGoogleConnectionStatus, type GoogleStatus } from '@entities/google-integration'
 
 export function useGoogleConnection({ locale, enabled }: { locale?: AppLocale; enabled: boolean }) {
   const router = useRouter()
-  const t = useTranslations('auth')
+  const t = useTranslations('google')
+  const errorText = useTranslations('errors')
   const connectionError = t('connectionError')
   const submitting = useRef(false)
   const [pending, setPending] = useState<'connect' | 'disconnect' | null>(null)
@@ -25,7 +25,7 @@ export function useGoogleConnection({ locale, enabled }: { locale?: AppLocale; e
       router.replace(`${authPath('login', locale)}?reason=session-expired`)
       router.refresh()
     } else {
-      setError(failure instanceof RequestError ? errorCopy(failure.code, t) : connectionError)
+      setError(failure instanceof RequestError ? errorCopy(failure.code, errorText) : connectionError)
     }
   }
 

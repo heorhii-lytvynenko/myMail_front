@@ -6,12 +6,13 @@ import type { AppLocale } from 'i18n/locales'
 import { Button } from '@shared/ui/Button'
 import { ErrorMessage } from '@shared/ui/ErrorMessage'
 import { HelperText } from '@shared/ui/HelperText'
+import { Logo } from '@shared/ui/Logo'
 import { Section } from '@shared/ui/Section'
 import { useAuthForm, useAuthFormFeedback, type AuthMode } from '../hooks'
 import { authPath } from '@shared/lib/navigation'
 import { SessionMonitor } from './SessionMonitor'
 import { AuthFields } from './AuthFields'
-import { AuthLayout } from 'app/_features/layouts/auth'
+import { PanelLayout } from '@shared/ui/PanelLayout'
 
 export function AuthForm({ mode, locale, expired = false }: {
   mode: AuthMode
@@ -20,6 +21,7 @@ export function AuthForm({ mode, locale, expired = false }: {
 }) {
   const signingUp = mode === 'register'
   const t = useTranslations('auth')
+  const errorText = useTranslations('errors')
   const { pending, error, fields, submit } = useAuthForm({ mode, locale })
 
   const { formRef, alertRef } = useAuthFormFeedback({ pending, fields, error })
@@ -29,14 +31,9 @@ export function AuthForm({ mode, locale, expired = false }: {
     void submit(new FormData(event.currentTarget))
   }
 
-  return <AuthLayout labelledBy='auth-title'>
+  return <PanelLayout labelledBy='auth-title'>
     {expired && <SessionMonitor locale={locale} recover />}
-    <Link
-      href={authPath('login', locale)}
-      className='w-fit text-sm font-bold text-accent-strong uppercase focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-accent'
-    >
-      myMail
-    </Link>
+    <Logo href={authPath('login', locale)} />
     <Section.Panel.Block className='gap-2'>
       <Section.Panel.Title
         as='h1'
@@ -50,7 +47,7 @@ export function AuthForm({ mode, locale, expired = false }: {
       </HelperText>
     </Section.Panel.Block>
     {expired && <HelperText role='status' className='text-base leading-relaxed font-normal text-muted'>
-      {t('expired')}
+      {errorText('sessionExpired')}
     </HelperText>}
     <form ref={formRef} onSubmit={handleSubmit} aria-busy={pending} noValidate className='grid gap-4'>
       <AuthFields mode={mode} pending={pending} errors={fields} />
@@ -75,5 +72,5 @@ export function AuthForm({ mode, locale, expired = false }: {
         {signingUp ? t('login') : t('register')}
       </Link>
     </p>
-  </AuthLayout>
+  </PanelLayout>
 }

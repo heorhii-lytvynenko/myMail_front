@@ -12,15 +12,15 @@ export function ConnectGoogleButton({ locale, enabled, result }: {
   enabled: boolean
   result?: string
 }) {
-  const t = useTranslations('auth')
-  const dashboard = useTranslations('dashboard')
+  const t = useTranslations('google')
+  const common = useTranslations('common')
   const { pending, status, error, notice, connect, disconnect, retry } = useGoogleConnection({ locale, enabled })
   const checking = enabled && !status && !error
   const canConnect = !enabled || status?.status === 'disconnected'
   const canDisconnect = enabled && status && status.status !== 'disconnected'
   const canRetry = enabled && error && !status
   const callbackNotice = result === 'cancelled' ? t('cancelled') : result && result !== 'connected' ? t('callbackFailed') : ''
-  const statusMessage = !enabled ? dashboard('unavailable') :
+  const statusMessage = !enabled ? t('unavailable') :
     status?.status === 'connected' ? t('connected') :
     status?.status === 'reconnect_required' ? t('reconnectRequired') :
     status?.status === 'disconnected' ? t('disconnected') : checking ? t('checking') : ''
@@ -33,7 +33,7 @@ export function ConnectGoogleButton({ locale, enabled, result }: {
     aria-busy={!!pending || checking}
   >
     <Card.Title id='gmail-title' size='sm' className='text-base font-semibold'>
-      {dashboard('googleAccount')}
+      {t('title')}
     </Card.Title>
     {enabled && callbackNotice && <p role='status' className='text-sm text-muted'>{callbackNotice}</p>}
     {notice && <p role='status' className='text-sm text-success'>{notice}</p>}
@@ -42,7 +42,7 @@ export function ConnectGoogleButton({ locale, enabled, result }: {
       {statusMessage}
     </div>}
     {canDisconnect && <p className='text-sm font-medium wrap-anywhere'>
-      {status.email ?? dashboard('emailUnavailable')}
+      {status.email ?? t('emailUnavailable')}
     </p>}
     <ErrorMessage role='alert' className='text-sm font-normal text-danger'>{error}</ErrorMessage>
     {(canConnect || canDisconnect || canRetry) && <div className='flex flex-wrap gap-3'>
@@ -55,7 +55,7 @@ export function ConnectGoogleButton({ locale, enabled, result }: {
       {canDisconnect && <Button variant='secondary' onClick={disconnect} disabled={!!pending} loading={pending === 'disconnect'}>
         {pending === 'disconnect' ? t('disconnecting') : t('disconnect')}
       </Button>}
-      {canRetry && <Button variant='secondary' onClick={retry} disabled={!!pending}>{t('retry')}</Button>}
+      {canRetry && <Button variant='secondary' onClick={retry} disabled={!!pending}>{common('retry')}</Button>}
     </div>}
   </Card>
 }

@@ -8,9 +8,9 @@ type MessagesModule = {
 }
 
 const dictionaries: Record<AppLocale, () => Promise<MessagesModule>> = {
-  en: () => import('../messages/en.json') as Promise<MessagesModule>,
-  pl: () => import('../messages/pl.json') as Promise<MessagesModule>,
-  ua: () => import('../messages/ua.json') as Promise<MessagesModule>
+  en: () => import('../messages/en') as Promise<MessagesModule>,
+  pl: () => import('../messages/pl') as Promise<MessagesModule>,
+  ua: () => import('../messages/ua') as Promise<MessagesModule>
 }
 
 export default getRequestConfig(async ({ locale, requestLocale }) => {

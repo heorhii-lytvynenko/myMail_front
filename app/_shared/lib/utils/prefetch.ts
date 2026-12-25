@@ -1,7 +1,7 @@
 import type { InfiniteData } from '@tanstack/react-query'
 import type { z, ZodObject } from 'zod'
 import { PAGE_SIZE } from '@shared/lib/const'
-import type { FetchResponse } from '@shared/lib/utils'
+import type { FetchResponse } from '@shared/api'
 import type { PaginatedResponse, TotalCountResponse } from '@shared/types'
 
 type GetTotalCount =

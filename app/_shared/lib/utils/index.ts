@@ -1,5 +1,4 @@
 export * from './cn'
-export * from './fetch'
 export * from './helpers'
 export * from './isType'
 export * from './toFormData'

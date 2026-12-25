@@ -1,1 +1,1 @@
-export { EmailsPage } from './EmailsPage'
+export { EmailsPage } from './ui/EmailsPage'

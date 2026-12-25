@@ -4,15 +4,15 @@ import { act, cleanup, fireEvent, screen, waitFor } from '@testing-library/react
 import { renderToString } from 'react-dom/server'
 import { hydrateRoot } from 'react-dom/client'
 import { NextIntlClientProvider } from 'next-intl'
-import en from '../messages/en.json'
+import en from '../messages/en'
 import userEvent from '@testing-library/user-event'
 import '@testing-library/jest-dom/vitest'
 import { AuthForm } from '../app/_features/auth/ui/AuthForm'
 import { ConnectGoogleButton } from '../app/_features/google-integration/ui/ConnectGoogleButton'
 import { LogoutButton } from '../app/_features/auth/ui/LogoutButton'
-import { GMAIL_SCOPE } from '../app/_features/google-integration/contracts'
-import { AccountDashboard } from '../app/_features/dashboard/ui/AccountDashboard'
-import { WorkspaceLayout } from '../app/_features/workspace/ui/WorkspaceLayout'
+import { GMAIL_SCOPE } from '../app/_entities/google-integration'
+import { AccountDashboard } from '../app/_pages/dashboard/ui/AccountDashboard'
+import { WorkspaceLayout } from '../app/_widgets/workspace/ui/WorkspaceLayout'
 import { AccountFailure } from '../app/_features/auth/ui/AccountFailure'
 import { renderWithIntl as render } from './render'
 
@@ -91,12 +91,11 @@ it('recovers submission state and announces invalid credentials', async () => {
   expect(screen.getByRole('button', { name: 'Log in' })).toBeEnabled()
 })
 it('uses the shared error screen to retry loading the account', async () => {
-  const retry = vi.fn()
-  render(<AccountFailure retry={retry} />)
+  render(<AccountFailure />)
   expect(screen.getByRole('heading', { level: 1, name: 'Your account' })).toBeVisible()
   expect(screen.getByRole('alert')).toHaveTextContent('We could not load your account.')
   await userEvent.setup().click(screen.getByRole('button', { name: 'Try again' }))
-  expect(retry).toHaveBeenCalledTimes(1)
+  expect(navigation.refresh).toHaveBeenCalledTimes(1)
   expect(screen.getByRole('button', { name: 'Log out' })).toBeEnabled()
 })
 it('does not expose an arbitrary error body when the service is unavailable', async () => {

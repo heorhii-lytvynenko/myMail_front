@@ -1,1 +1,1 @@
-export { EmailsPage as default } from 'app/_pages/emails'
+export { EmailsPage as default } from '@pages/emails'

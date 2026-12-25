@@ -4,9 +4,10 @@ import { POST as connect } from '../app/api/integrations/google/connect/route'
 import { GET as callback } from '../app/api/integrations/google/callback/route'
 import { GET as status } from '../app/api/integrations/google/status/route'
 import { POST as disconnect } from '../app/api/integrations/google/disconnect/route'
-import { GMAIL_SCOPE } from '../app/_features/google-integration/contracts'
-import { createPkce, googleCookieName, openTransaction, sealTransaction, sessionBinding } from '../app/_features/google-integration/oauth'
-import { validateAuthorizationUrl } from '../app/_features/google-integration/oauth'
+import { GMAIL_SCOPE } from '../app/_entities/google-integration'
+import { googleCookieName } from '../app/_shared/api/server'
+import { createPkce, openTransaction, sealTransaction, sessionBinding } from '../app/_features/google-integration/server/oauth'
+import { validateAuthorizationUrl } from '../app/_features/google-integration/server/oauth'
 
 const jar = vi.hoisted(() => new Map<string, string>())
 vi.mock('next/headers', () => ({ cookies: async () => ({ get: (name: string) => jar.has(name) ? { value: jar.get(name) } : undefined }) }))

@@ -1,2 +1,1 @@
-export { default as NotFoundPage } from './NotFoundPage'
-export { default as LocalizedNotFoundPage } from './LocalizedNotFoundPage'
+export { NotFoundPage } from './ui/NotFoundPage'

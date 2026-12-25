@@ -1,6 +1,5 @@
 export { useAuthForm } from './useAuthForm'
 export type { AuthMode, AuthFieldErrors } from './useAuthForm'
 export { useLogout } from './useLogout'
-export { useSessionExpiry } from './useSessionExpiry'
 export { useSessionMonitor } from './useSessionMonitor'
 export { useAuthFormFeedback } from './useAuthFormFeedback'

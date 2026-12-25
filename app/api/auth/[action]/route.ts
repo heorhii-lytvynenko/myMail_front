@@ -1,1 +1,1 @@
-export { handleAuthAction as POST } from 'app/_enteties/auth/server/handlers'
+export { handleAuthAction as POST } from '@features/auth/server'

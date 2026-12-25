@@ -1,3 +1,3 @@
 'use client'
 
-export { ErrorPage as default } from 'app/_pages/error'
+export { ErrorPage as default } from '@pages/error'

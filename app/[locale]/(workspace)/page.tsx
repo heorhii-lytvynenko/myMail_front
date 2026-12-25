@@ -1,1 +1,1 @@
-export { LocalizedDashboardPage as default } from 'app/_pages/dashboard'
+export { DashboardPage as default } from '@pages/dashboard'

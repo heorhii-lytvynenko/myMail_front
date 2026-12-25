@@ -5,8 +5,8 @@ const root = fileURLToPath(new URL('.', import.meta.url))
 export default defineConfig({
   resolve: { alias: [
     { find: /^.*\.svg\?react$/, replacement: `${root}tests/svg.tsx` },
-    { find: '@shared', replacement: `${root}app/_shared` },
-    { find: 'app', replacement: `${root}app` },
+    { find: /^@(shared|entities|features|widgets|pages)\//, replacement: `${root}app/_$1/` },
+    { find: '@app', replacement: `${root}app` },
     { find: 'i18n', replacement: `${root}i18n` },
     { find: 'server-only', replacement: `${root}tests/server-only.ts` },
   ] },

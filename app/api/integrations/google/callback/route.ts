@@ -1,1 +1,1 @@
-export { completeGoogleConnection as GET } from 'app/_enteties/google-integration/server/handlers'
+export { completeGoogleConnection as GET } from '@features/google-integration/server'

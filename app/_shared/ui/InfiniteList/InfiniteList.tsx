@@ -8,12 +8,8 @@ import { useInfiniteQuery } from '@tanstack/react-query'
 import { useSearchParams } from 'next/navigation'
 import type { z, ZodObject } from 'zod'
 import { EMPTY_ARRAY, PAGE_SIZE } from '@shared/lib/const'
-import {
-  cn,
-  getNextPageParam,
-  getPreviousPageParam,
-  type FetchResponse
-} from '@shared/lib/utils'
+import type { FetchResponse } from '@shared/api'
+import { cn, getNextPageParam, getPreviousPageParam } from '@shared/lib/utils'
 import type { PaginatedResponse } from '@shared/types'
 import {
   LoadMoreButton,

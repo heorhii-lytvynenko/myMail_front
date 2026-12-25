@@ -1,8 +1,8 @@
 'use client'
 import type { ComponentProps } from 'react'
-import { createConextStore } from 'app/_shared/lib/store'
-import { AccountSync } from 'app/_enteties/account/client/ui/AccountSync'
-import { AccountType } from 'app/_enteties/account'
+import { createConextStore } from '@shared/lib/store'
+import { AccountSync } from '@entities/account/client/ui/AccountSync'
+import { AccountType } from '@entities/account'
 
 interface AccountStore {
 	account: AccountType | null

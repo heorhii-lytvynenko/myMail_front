@@ -1,1 +1,0 @@
-export { WorkspaceAside } from './WorkspaceAside'

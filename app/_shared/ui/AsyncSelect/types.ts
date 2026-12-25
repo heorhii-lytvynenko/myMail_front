@@ -3,8 +3,8 @@ import {
   type QueryFunctionContext,
   type UseInfiniteQueryOptions
 } from '@tanstack/react-query'
-import type { FetchResponse } from '@shared/lib/utils'
-import type { PaginationType } from '@shared/schemas'
+import type { FetchResponse } from '@shared/api'
+import type { PaginationType } from '@shared/lib/schemas'
 import type { PaginatedResponse } from '@shared/types'
 import type { SelectOptionType, SelectPickerProps } from '../SelectPicker'
 

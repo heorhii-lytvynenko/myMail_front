@@ -1,1 +1,1 @@
-export { getGoogleStatus as GET } from 'app/_enteties/google-integration/server/handlers'
+export { getGoogleStatus as GET } from '@features/google-integration/server'

@@ -3,11 +3,11 @@ import { useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import type { AppLocale } from 'i18n/locales'
-import { credentialSchema, registrationSchema } from 'app/_enteties/auth'
-import { errorCopy } from '../lib'
+import { credentialSchema, registrationSchema } from '@entities/auth'
+import { errorCopy } from '@shared/lib/errors'
 import { workspacePath } from '@shared/lib/navigation'
-import { RequestError } from 'app/_enteties/http/client'
-import { authenticate } from 'app/_enteties/auth/client'
+import { RequestError } from '@shared/api'
+import { authenticate } from '@entities/auth'
 
 export type AuthMode = 'login' | 'register'
 export type AuthFieldErrors = Partial<Record<'email' | 'password' | 'confirmPassword', string>>
@@ -15,6 +15,7 @@ export type AuthFieldErrors = Partial<Record<'email' | 'password' | 'confirmPass
 export function useAuthForm({ mode, locale }: { mode: AuthMode; locale?: AppLocale }) {
   const router = useRouter()
   const t = useTranslations('auth')
+  const errorText = useTranslations('errors')
   const signingUp = mode === 'register'
   const submitting = useRef(false)
   const [pending, setPending] = useState(false)
@@ -65,9 +66,9 @@ export function useAuthForm({ mode, locale }: { mode: AuthMode; locale?: AppLoca
       if (failure instanceof RequestError) {
         const errors = describeFields(Object.keys(failure.fields).filter(name => failure.fields[name]))
         setFields(errors)
-        if (!Object.keys(errors).length) setError(errorCopy(failure.code, t))
+        if (!Object.keys(errors).length) setError(errorCopy(failure.code, errorText))
       } else {
-        setError(t('unavailable'))
+        setError(errorText('unavailable'))
       }
     } finally {
       if (!navigating) {

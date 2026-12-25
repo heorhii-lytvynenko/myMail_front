@@ -1,1 +1,1 @@
-export { disconnectGoogle as POST } from 'app/_enteties/google-integration/server/handlers'
+export { disconnectGoogle as POST } from '@features/google-integration/server'

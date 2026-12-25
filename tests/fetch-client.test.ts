@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 vi.mock('next/cache', () => ({ unstable_cache: vi.fn() }))
-import { FetchClient } from '../app/_shared/lib/utils/fetch'
+import { FetchClient } from '../app/_shared/api'
 
 const fetchMock = vi.fn<typeof fetch>()
 beforeEach(() => { fetchMock.mockReset(); vi.stubGlobal('fetch', fetchMock) })

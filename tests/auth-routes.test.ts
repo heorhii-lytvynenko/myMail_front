@@ -2,9 +2,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { NextRequest } from 'next/server'
 import { POST } from '../app/api/auth/[action]/route'
 import { GET as session } from '../app/api/auth/session/route'
-import { getCurrentUser, sessionLifetime } from '../app/_features/auth/session'
-import { backendUrl } from '../app/_features/auth/config'
-import { sameOrigin } from '../app/_features/auth/http'
+import { getCurrentUser, sessionLifetime } from '../app/_entities/auth/server'
+import { backendUrl } from '../app/_shared/api/server'
+import { sameOrigin } from '../app/_shared/api/server'
 
 const state = vi.hoisted(() => ({ token: undefined as string | undefined }))
 vi.mock('next/headers', () => ({ cookies: async () => ({ get: (name: string) => name === 'mymail_session' && state.token ? { value: state.token } : undefined }) }))
