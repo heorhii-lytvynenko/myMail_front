@@ -35,7 +35,8 @@ export const useLoadOptions = <
   } = queryOptions
 
   const { data, isPending, fetchNextPage, hasNextPage, isFetchingNextPage } =
-    useInfiniteQuery<TData, Error, InfiniteData<TData>, [...TKey, string], number>({
+		useInfiniteQuery<TData, Error, InfiniteData<TData>, [...TKey, string], number>(
+			{
       queryKey: [...optionsQueryKey, debouncedSearch] as [...TKey, string],
       queryFn: async (context) => {
         const { data } = await optionsQueryFn({
