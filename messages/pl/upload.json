@@ -1,0 +1,6 @@
+{
+  "invalidType": "Ten typ pliku jest niedozwolony. Dozwolone typy: {accept}.",
+  "tooLarge": "Plik jest za duży. Limit to {maxSize}.",
+  "tooSmall": "Plik jest za mały. Minimum to {minSize}.",
+  "tooManyFiles": "Za dużo plików. Limit to {maxFiles}."
+}

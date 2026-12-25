@@ -3,7 +3,7 @@ import type { ErrorCode } from 'react-dropzone'
 import { formatBytes } from '@shared/lib/utils'
 
 type GetUploadErrorMessageParams = {
-  t: ReturnType<typeof useTranslations>
+  t: ReturnType<typeof useTranslations<'upload'>>
   code: ErrorCode | string
   maxSize: number
   minSize: number
@@ -23,16 +23,16 @@ export const getUploadErrorMessage = ({
 }: GetUploadErrorMessageParams): string => {
   switch (code) {
     case 'file-invalid-type':
-      return t('validation.invalidType', { accept })
+      return t('invalidType', { accept })
 
     case 'file-too-large':
-      return t('validation.tooLarge', { maxSize: formatBytes(maxSize) })
+      return t('tooLarge', { maxSize: formatBytes(maxSize) })
 
     case 'file-too-small':
-      return t('validation.tooSmall', { minSize: formatBytes(minSize) })
+      return t('tooSmall', { minSize: formatBytes(minSize) })
 
     case 'too-many-files':
-      return t('validation.tooManyFiles', { maxFiles })
+      return t('tooManyFiles', { maxFiles })
 
     default:
       return fallback

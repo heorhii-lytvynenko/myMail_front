@@ -1,8 +1,10 @@
-import { notFound } from 'next/navigation'
-import { isLocale } from 'i18n/locales'
-import { AccountPage } from 'app/_features/auth/AccountPage'
-export default async function LocalizedAccountPage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ google?: string }> }) {
-  const { locale } = await params
-  if (!isLocale(locale)) notFound()
-  return <AccountPage locale={locale} result={(await searchParams).google} />
+import { redirect } from 'next/navigation'
+import { resolveLocale, type LocaleParams } from '@shared/i18n/resolveLocale'
+import { workspacePath } from '@shared/lib/navigation'
+
+// Keeps old links to /account working.
+export default async function AccountRedirect({ params, searchParams }: LocaleParams & { searchParams: Promise<{ google?: string }> }) {
+  const locale = await resolveLocale(params)
+  const { google } = await searchParams
+  redirect(`${workspacePath('dashboard', locale)}${google ? `?google=${encodeURIComponent(google)}` : ''}`)
 }

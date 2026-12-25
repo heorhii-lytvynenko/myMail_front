@@ -1,0 +1,19 @@
+{
+  "invalidCredentials": "Niepoprawny e-mail lub hasło.",
+  "accountExists": "Konto z tym adresem już istnieje. Zaloguj się.",
+  "registrationRejected": "Nie udało się utworzyć konta. Sprawdź dane i spróbuj ponownie. Jeśli problem się powtarza, skontaktuj się z pomocą techniczną.",
+  "rateLimited": "Zbyt wiele prób. Poczekaj przed kolejną próbą.",
+  "forbidden": "Twoje konto nie ma uprawnień do wykonania tej czynności.",
+  "unavailable": "Usługa jest chwilowo niedostępna. Spróbuj ponownie.",
+  "sessionExpired": "Sesja wygasła. Zaloguj się ponownie.",
+  "invalidDetails": "Sprawdź dane konta i spróbuj ponownie.",
+  "accountTitle": "Twoje konto",
+  "accountError": "Nie udało się wczytać konta. Spróbuj ponownie lub wyloguj się.",
+  "googleRequestRejected": "Google nie mógł wykonać tej operacji. Spróbuj ponownie.",
+  "googleConflict": "Nie udało się zaktualizować połączenia z Google. Spróbuj ponownie.",
+  "googleDisconnectPending": "Odłączanie Gmaila jeszcze trwa. Poczekaj i spróbuj ponownie.",
+  "pageTitle": "Coś poszło nie tak",
+  "pageDescription": "Nie udało się wyświetlić tej strony. Spróbuj ponownie.",
+  "notFoundTitle": "Nie znaleziono strony",
+  "notFoundDescription": "Ta strona nie istnieje lub została przeniesiona."
+}

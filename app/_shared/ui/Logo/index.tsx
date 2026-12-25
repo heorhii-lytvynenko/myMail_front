@@ -1,38 +1,20 @@
 import type { ComponentProps } from 'react'
-import { Link } from '@shared/i18n/navigation'
+import Link from 'next/link'
 import { cn } from '@shared/lib/utils'
-import type { LogoIconProps } from '../LogoIcon'
-import { LogoIcon } from '../LogoIcon'
+import { Icon } from '@shared/ui/Icon'
 
-export interface LogoProps extends Partial<ComponentProps<typeof Link>> {
-  slotProps?: {
-    icon?: LogoIconProps
-    text?: ComponentProps<'p'>
-  }
-}
+export type LogoProps = ComponentProps<typeof Link>
 
-export const Logo = ({ slotProps, className, ...restProps }: LogoProps) => {
-  const { icon, text: textProps } = slotProps ?? {}
-  const { className: textClassName, ...restTextProps } = textProps ?? {}
-
-  return (
-    <Link
-      href='/'
-      className={cn(
-        `
-          flex items-center shrink-0 gap-2
-          hover:opacity-80
-          transition
-        `,
-        className
-      )}
-      {...restProps}
-    >
-      <LogoIcon {...icon} />
-
-      <p className={cn('text-lg', textClassName)} {...restTextProps}>
-        My mail
-      </p>
-    </Link>
-  )
-}
+export const Logo = ({ className, ...props }: LogoProps) => (
+  <Link
+    aria-label='myMail'
+    className={cn(
+      'flex w-fit shrink-0 items-center gap-2 text-xl font-bold focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-accent',
+      className
+    )}
+    {...props}
+  >
+    <Icon name='logo' size={32} aria-hidden='true' />
+    <span>my<span className='text-accent'>Mail</span></span>
+  </Link>
+)

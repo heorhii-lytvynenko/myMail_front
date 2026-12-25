@@ -1,0 +1,18 @@
+{
+  "title": "Обліковий запис Google",
+  "unavailable": "Недоступно",
+  "emailUnavailable": "Адреса електронної пошти недоступна",
+  "connect": "Підключити Google",
+  "reconnect": "Підключити Google знову",
+  "disconnect": "Відключити Gmail",
+  "connecting": "Відкриття Google…",
+  "disconnecting": "Відключення…",
+  "checking": "Перевірка підключення Gmail…",
+  "connected": "Gmail підключено.",
+  "disconnected": "Жоден обліковий запис Gmail не підключено.",
+  "reconnectRequired": "Доступ Google завершився або був відкликаний. Підключіть обліковий запис знову.",
+  "cancelled": "Підключення Google скасовано. Наявне підключення не змінено.",
+  "callbackFailed": "Не вдалося підключити Google. Спробуйте ще раз.",
+  "connectionError": "Не вдалося перевірити підключення Gmail. Спробуйте ще раз.",
+  "disconnectedNotice": "Gmail відключено."
+}

@@ -1,14 +1,15 @@
+'use client'
 import { useTranslations } from 'next-intl'
 import { type ReactNode } from 'react'
 import type { Accept } from 'react-dropzone'
 import { useDropzone } from 'react-dropzone'
 import { toast } from 'sonner'
 import { cn } from '@shared/lib/utils'
-import { DEFAULT_IMAGE_ACCEPT } from '../lib/const'
 import { getUploadErrorMessage } from '../lib/getUploadErrorMessage'
 
 export interface UploadZoneProps<TMultiple extends boolean = false> {
   onChange: (value: TMultiple extends true ? File[] : File | undefined) => void
+  /** Allowed file types. Every type is allowed when this is empty. */
   accept?: Accept
   multiple?: TMultiple
   minSize?: number
@@ -20,7 +21,7 @@ export interface UploadZoneProps<TMultiple extends boolean = false> {
 
 export const UploadZone = <TMultiple extends boolean = false>({
   onChange,
-  accept = DEFAULT_IMAGE_ACCEPT,
+  accept,
   multiple = false as TMultiple,
   minSize = 0,
   maxFiles = 1,
@@ -28,7 +29,7 @@ export const UploadZone = <TMultiple extends boolean = false>({
   children,
   className
 }: UploadZoneProps<TMultiple>) => {
-  const t = useTranslations()
+  const t = useTranslations('upload')
   const { getRootProps, getInputProps } = useDropzone({
     accept,
     maxFiles,
@@ -55,7 +56,7 @@ export const UploadZone = <TMultiple extends boolean = false>({
         maxSize,
         minSize,
         maxFiles,
-        accept: Object.keys(accept).join(', ')
+        accept: Object.values(accept ?? {}).flat().join(', ')
       })
 
       toast.error(message)

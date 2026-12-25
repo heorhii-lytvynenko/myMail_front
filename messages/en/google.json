@@ -1,0 +1,18 @@
+{
+  "title": "Google account",
+  "unavailable": "Unavailable",
+  "emailUnavailable": "Email address unavailable",
+  "connect": "Connect Google",
+  "reconnect": "Reconnect Google",
+  "disconnect": "Disconnect Gmail",
+  "connecting": "Opening Google…",
+  "disconnecting": "Disconnecting…",
+  "checking": "Checking Gmail connection…",
+  "connected": "Gmail is connected.",
+  "disconnected": "No Gmail account is connected.",
+  "reconnectRequired": "Google access has expired or been revoked. Reconnect to continue.",
+  "cancelled": "Google connection was cancelled. Your existing connection was not changed.",
+  "callbackFailed": "Google connection could not be completed. Please try connecting again.",
+  "connectionError": "We could not check your Gmail connection. Please try again.",
+  "disconnectedNotice": "Gmail has been disconnected."
+}

@@ -1,0 +1,18 @@
+{
+  "title": "Konto Google",
+  "unavailable": "Niedostępne",
+  "emailUnavailable": "Adres e-mail jest niedostępny",
+  "connect": "Połącz Google",
+  "reconnect": "Połącz Google ponownie",
+  "disconnect": "Odłącz Gmail",
+  "connecting": "Otwieranie Google…",
+  "disconnecting": "Odłączanie…",
+  "checking": "Sprawdzanie połączenia z Gmailem…",
+  "connected": "Gmail jest połączony.",
+  "disconnected": "Nie połączono konta Gmail.",
+  "reconnectRequired": "Dostęp do Google wygasł lub został cofnięty. Połącz konto ponownie.",
+  "cancelled": "Anulowano łączenie Google. Istniejące połączenie nie zostało zmienione.",
+  "callbackFailed": "Nie udało się połączyć Google. Spróbuj ponownie.",
+  "connectionError": "Nie udało się sprawdzić połączenia z Gmailem. Spróbuj ponownie.",
+  "disconnectedNotice": "Gmail został odłączony."
+}

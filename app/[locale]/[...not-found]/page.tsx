@@ -1,5 +1,5 @@
-const title = 'Not found'
+import { notFound } from 'next/navigation'
 
-export default function Page() {
-  return <h1>{title}</h1>
+export default function UnknownPage() {
+  notFound()
 }

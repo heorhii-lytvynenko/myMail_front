@@ -1,8 +1,7 @@
-import { notFound } from 'next/navigation'
-import { isLocale } from 'i18n/locales'
 import type { ReactNode } from 'react'
-export default async function Layout({ children, params }: { children: ReactNode; params: Promise<{ locale: string }> }) {
-  const { locale } = await params
-  if (!isLocale(locale)) notFound()
+import { resolveLocale, type LocaleParams } from '@shared/i18n/resolveLocale'
+
+export default async function LocaleLayout({ children, params }: LocaleParams & { children: ReactNode }) {
+  await resolveLocale(params)
   return children
 }

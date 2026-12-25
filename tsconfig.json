@@ -24,12 +24,11 @@
     ],
     "baseUrl": ".",
     "paths": {
-			"@shared/schemas": ["app/_shared/lib/schemas"],
 			"@shared/*": [
 				"app/_shared/*"
 			],
 			"@entities/*": [
-				"app/_enteties/*"
+				"app/_entities/*"
 			],
 			"@features/*": [
 				"app/_features/*"
@@ -38,7 +37,7 @@
 				"app/_widgets/*"
 			],
 			"@pages/*": [
-				"app/(pages)/*"
+				"app/_pages/*"
 			],
       "@app/*": [
         "app/*"
