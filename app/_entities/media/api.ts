@@ -8,6 +8,7 @@ import type {
   UploadMediaResponse
 } from './types'
 
+// The backend has no media endpoints yet, so these calls fail until it does.
 export const mediaApi = {
   getList: (params: GetMediaListParams) => {
     return userApiClient.get<GetMediaListResponse, GetMediaListParams>(

@@ -11,12 +11,8 @@ import { EMPTY_ARRAY, PAGE_SIZE } from '@shared/lib/const'
 import type { FetchResponse } from '@shared/api'
 import { cn, getNextPageParam, getPreviousPageParam } from '@shared/lib/utils'
 import type { PaginatedResponse } from '@shared/types'
-import {
-  LoadMoreButton,
-  type LoadMoreButtonProps
-} from '@shared/ui/LoadMoreButton'
-import type { ListProps } from '../List'
-import { List } from '../List'
+import { List, type ListProps } from './List'
+import { LoadMoreButton, type LoadMoreButtonProps } from './LoadMoreButton'
 import type { NoDataProps } from '../NoData'
 import { NoData } from '../NoData'
 import { useInitialInfiniteList } from './InitialInfiniteListProvider'
@@ -71,7 +67,7 @@ export const InfiniteList = <
   const { noData, loadMoreButton } = slotProps ?? {}
   const { className: noDataClassName, ...restNoDataProps } = noData ?? {}
 
-  const { data, fetchNextPage, hasNextPage, isFetchingNextPage } =
+  const { data, fetchNextPage, hasNextPage, isFetchingNextPage, isPending } =
     useInfiniteQuery<TData, Error, InfiniteData<TData>, string[], number>({
       initialData,
       queryKey: getQueryKey(filters),
@@ -95,6 +91,11 @@ export const InfiniteList = <
 
   const fullData =
     data?.pages.flatMap((page) => page.pageElements) || EMPTY_ARRAY
+
+  // Without starting data from the server, the first page loads here.
+  if (isPending) {
+    return <List data={undefined} {...listOptions} isLoading />
+  }
 
   if (!fullData.length) {
     return (

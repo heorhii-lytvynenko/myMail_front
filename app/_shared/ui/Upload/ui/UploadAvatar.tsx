@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { Button } from '@shared/ui/Button'
 import { FilePreview } from '@shared/ui/FilePreview'
 import { Icon } from '@shared/ui/Icon'
+import { DEFAULT_IMAGE_ACCEPT } from '../lib/const'
 import type { UploadZoneProps } from './UploadZone'
 import { UploadZone } from './UploadZone'
 
@@ -21,7 +22,7 @@ export const UploadAvatar = ({
   ...rest
 }: UploadAvatarProps) => {
   return (
-    <UploadZone onChange={onChange} {...rest}>
+    <UploadZone onChange={onChange} accept={DEFAULT_IMAGE_ACCEPT} {...rest}>
       <div className={'flex flex-col gap-3 justify-center items-center group'}>
         <div
           className={`

@@ -10,18 +10,11 @@ type ContextType<
 
 const Context = createContext<ContextType>(undefined)
 
+/** Starting data from the server, or undefined when there is no provider. */
 export const useInitialInfiniteList = <
   TData extends PaginatedResponse<unknown> = PaginatedResponse<unknown>
 >() => {
-  const initialData = useContext(Context)
-
-  if (!initialData) {
-    throw new Error(
-      'useInitialInfiniteList must be used within a InitialInfiniteListProvider'
-    )
-  }
-
-  return initialData as InfiniteData<TData, number>
+  return useContext(Context) as InfiniteData<TData, number> | undefined
 }
 
 interface Props<TData extends PaginatedResponse<unknown> = PaginatedResponse<unknown>> {
