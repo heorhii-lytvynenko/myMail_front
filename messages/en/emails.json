@@ -1,0 +1,8 @@
+{
+  "title": "Emails",
+  "placeholder": "Your emails workspace is ready. Email listing is coming soon.",
+  "row": {
+    "unknownSender": "Unknown sender",
+    "noSubject": "No subject"
+  }
+}

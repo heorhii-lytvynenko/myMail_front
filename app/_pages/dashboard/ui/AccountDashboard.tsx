@@ -13,7 +13,7 @@ export function AccountDashboard({ email, locale, googleEnabled, result }: {
 
   return <Container className='max-w-3xl gap-6 py-8'>
     <div className='space-y-1'>
-      <h1 id='dashboard-title' className='text-2xl font-semibold'>{t('dashboard')}</h1>
+      <h1 id='dashboard-title' className='text-2xl font-semibold'>{t('title')}</h1>
       <p className='text-sm text-muted wrap-anywhere'>{email}</p>
     </div>
     <ConnectGoogleButton locale={locale} enabled={googleEnabled} result={result} />

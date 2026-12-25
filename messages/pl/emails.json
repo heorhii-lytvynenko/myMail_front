@@ -1,0 +1,8 @@
+{
+  "title": "Wiadomości",
+  "placeholder": "Twoja przestrzeń pocztowa jest gotowa. Lista wiadomości pojawi się wkrótce.",
+  "row": {
+    "unknownSender": "Nieznany nadawca",
+    "noSubject": "Brak tematu"
+  }
+}
