@@ -1,1 +1,1 @@
-export * from './ParseHtml'
+export { ParseHtml, type ParseHtmlProps } from './ParseHtml'

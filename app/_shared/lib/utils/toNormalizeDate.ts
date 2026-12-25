@@ -1,5 +1,5 @@
 import { routing } from '@shared/i18n/routing'
-import { dj } from '@shared/lib/utils/dayjs'
+import { dj, toDateLocale } from '@shared/lib/utils/dayjs'
 
 interface NormalizeDateParams {
   startDate: string | null | undefined
@@ -21,7 +21,7 @@ export const toNormalizeDate = ({
   locale = routing.defaultLocale
 }: NormalizeDateParams): string => {
   if (!startDate) return ''
-  const start = dj(startDate).locale(locale)
+  const start = dj(startDate).locale(toDateLocale(locale))
 
   if (!start.isValid()) return ''
 
@@ -32,7 +32,7 @@ export const toNormalizeDate = ({
   const datePart = start.format(startDateFormat)
   const startTime = start.format('HH:mm')
 
-  const end = dj(endDate).locale(locale)
+  const end = dj(endDate).locale(toDateLocale(locale))
 
   if (!endDate || !end.isValid()) {
     return `${datePart}, ${startTime}`
@@ -75,7 +75,7 @@ export const formatLocalizedTimeRange = ({
   const formatTime = (date: Date) => {
     const format = (timeZone?: string | null) => {
       try {
-        return new Intl.DateTimeFormat(locale, {
+        return new Intl.DateTimeFormat(toDateLocale(locale), {
           hour: '2-digit',
           minute: '2-digit',
           hour12: false,
@@ -138,7 +138,5 @@ export const formatPublishedAt = ({
   publishedAt: string
   locale: string
 }) => {
-  dj.locale(locale)
-
-  return dj(publishedAt).fromNow()
+  return dj(publishedAt).locale(toDateLocale(locale)).fromNow()
 }

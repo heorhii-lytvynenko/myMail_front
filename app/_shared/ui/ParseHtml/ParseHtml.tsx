@@ -1,55 +1,36 @@
+'use client'
+import { useMemo, useState, type ComponentProps } from 'react'
 import parse from 'html-react-parser'
-import { type Config as DOMPurifyConfig } from 'isomorphic-dompurify'
-import { useMemo, createElement, type ElementType } from 'react'
-import { DEFAULT_PURIFY_CONFIG } from './lib/const/purify'
-import { DEFAULT_TRANSFORMS } from './lib/const/transforms'
-import { buildReplace, sanitiseHtml } from './lib/utils'
-import type { AdditionalParseHtmlProps, ParseHtmlTransformsMap } from './types'
+import { useTranslations } from 'next-intl'
+import { cn } from '@shared/lib/utils'
+import { Button } from '@shared/ui/Button'
+import { hasRemoteImages, sanitizeHtml } from './sanitize'
+import { createParserOptions } from './transforms'
 
-export type ParseHtmlProps<T extends ElementType | null = 'div'> = {
+export interface ParseHtmlProps extends Omit<ComponentProps<'div'>, 'children'> {
   html: string
-  as?: T
-  transforms?: ParseHtmlTransformsMap
-  sanitize?: boolean
-  sanitizeConfig?: DOMPurifyConfig
-  trim?: boolean
-} & AdditionalParseHtmlProps<T>
+}
 
-export const ParseHtml = <T extends ElementType | null = 'div'>({
-  html,
-  transforms,
-  sanitize = true,
-  sanitizeConfig,
-  as: Tag = 'div' as T,
-  trim = true,
-  ...restProps
-}: ParseHtmlProps<T>) => {
+/** Safely shows HTML from an email. Remote images wait for the user's click. */
+export const ParseHtml = ({ html, className, ...props }: ParseHtmlProps) => {
+  const t = useTranslations('common')
+  // Remember the HTML, so the next email starts with blocked images again.
+  const [allowedHtml, setAllowedHtml] = useState<string | null>(null)
+  const showImages = allowedHtml === html
+  const cleanHtml = useMemo(() => sanitizeHtml(html), [html])
+  const content = useMemo(() => parse(cleanHtml, createParserOptions(showImages)), [cleanHtml, showImages])
 
-  const cleanHtml = useMemo(() => {
-    if (!html) return ''
-    if (!sanitize) return html
+  if (!cleanHtml) return null
 
-    return sanitiseHtml(html, {
-      ...DEFAULT_PURIFY_CONFIG,
-      ...sanitizeConfig
-    })
-  }, [html, sanitize, sanitizeConfig])
-
-  const replace = useMemo(() => {
-    return buildReplace({ ...DEFAULT_TRANSFORMS, ...transforms })
-  }, [transforms])
-
-  const content = useMemo(() => {
-    return parse(cleanHtml, { replace, trim })
-  }, [cleanHtml, replace, trim])
-
-  if (!cleanHtml) {
-    return null
-  }
-
-  if (!Tag) {
-    return <>{content}</>
-  }
-
-  return createElement(Tag, restProps, content)
+  return (
+    <div className={cn('wrap-anywhere', className)} {...props}>
+      {!showImages && hasRemoteImages(cleanHtml) && (
+        <div className='mb-4 flex flex-wrap items-center gap-3 text-sm text-muted'>
+          {t('imagesBlocked')}
+          <Button variant='secondary' size='s' onClick={() => setAllowedHtml(html)}>{t('showImages')}</Button>
+        </div>
+      )}
+      {content}
+    </div>
+  )
 }
