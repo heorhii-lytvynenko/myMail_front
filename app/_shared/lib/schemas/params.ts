@@ -14,7 +14,7 @@ export const QueryNumber = z
 
 export const PaginationSchema = z.object({
   page: QueryNumber,
-  pageSize: QueryNumber
+  size: QueryNumber
 })
 
 export const PaganationSchema = PaginationSchema

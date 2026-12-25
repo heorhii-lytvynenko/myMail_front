@@ -1,11 +1,10 @@
-import { PaginationSchema, QueryEnum, QueryString } from "@shared/lib/schemas";
+import type { z } from "zod";
+import { PaginationSchema, QueryEnum } from "@shared/lib/schemas";
 import { createParamSchema } from "@shared/lib/utils";
-import z from "zod";
 import { EMAIL_LIST_SORT_OPTIONS_IDS } from "./sort";
 
 export const emailListParams = createParamSchema({
 	...PaginationSchema.shape,
-	search: QueryString,
 	sort: QueryEnum(EMAIL_LIST_SORT_OPTIONS_IDS)
 })
 

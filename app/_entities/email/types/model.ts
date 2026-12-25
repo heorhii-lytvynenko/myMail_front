@@ -1,4 +1,4 @@
-import { DateTime } from "@shared/types"
+import type { DateTime } from "@shared/types"
 
 export interface Email {
 	id: string
@@ -6,5 +6,6 @@ export interface Email {
 	from: string | null
 	to: string | null
 	subject: string | null
-	receivedAt: DateTime
+	snippet: string | null
+	receivedAt: DateTime | null
 }

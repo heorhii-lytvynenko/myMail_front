@@ -42,7 +42,7 @@ export const useLoadOptions = <
           ...context,
           filters: {
             search: debouncedSearch,
-            pageSize: 20,
+            size: 20,
             page: context.pageParam
           }
         })
@@ -57,7 +57,7 @@ export const useLoadOptions = <
     })
 
   return {
-    options: data?.pages.flatMap((page) => page.pageElements) || EMPTY_ARRAY,
+    options: data?.pages.flatMap((page) => page.content) || EMPTY_ARRAY,
     isOptionsLoading: isPending,
     fetchNextPage,
     hasNextPage,

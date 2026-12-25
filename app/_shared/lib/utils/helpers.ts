@@ -4,16 +4,16 @@ import type { PaginatedResponse } from '@shared/types'
 import type { SelectOptionType } from '@shared/ui/SelectPicker'
 
 export const getNextPageParam = ({ page }: PaginatedResponse<unknown>) => {
-  if (page.pageNumber + 1 < page.totalPages) {
-    return page.pageNumber + 1
+  if (page.number + 1 < page.totalPages) {
+    return page.number + 1
   }
 
   return undefined
 }
 
 export const getPreviousPageParam = ({ page }: PaginatedResponse<unknown>) => {
-  if (page.pageNumber >= 1) {
-    return page.pageNumber - 1
+  if (page.number >= 1) {
+    return page.number - 1
   }
 
   return undefined

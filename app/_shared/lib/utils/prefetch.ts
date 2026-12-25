@@ -46,8 +46,8 @@ export const prefetchInfiniteList = async <
     getList({
       filters: {
         ...schema.parse(searchParams),
-        pageSize,
-        pageNumber: initialPageParam
+        page: initialPageParam,
+        size: pageSize
       }
     }),
     getTotalCount?.()

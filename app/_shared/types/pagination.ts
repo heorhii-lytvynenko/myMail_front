@@ -1,14 +1,14 @@
+// Mirrors the backend's PageResponse. `number` is the zero-based page index.
 export interface PageInfoType {
-  pageNumber: number
-  pageSize: number
-  totalPages: number
-  pageElements: number
+  size: number
+  number: number
   totalElements: number
+  totalPages: number
 }
 
 export type PaginatedResponse<T> = {
+  content: T[]
   page: PageInfoType
-  pageElements: T[]
 }
 
 export interface TotalCountResponse {

@@ -40,7 +40,7 @@ interface Props<
       }
     ) => FetchResponse<TData> | Promise<FetchResponse<TData>>
   }
-  listOptions: Omit<ListProps<TData['pageElements'][number]>, 'data'>
+  listOptions: Omit<ListProps<TData['content'][number]>, 'data'>
   schema: TSchema
   slotProps?: {
     noData?: NoDataProps
@@ -76,8 +76,8 @@ export const InfiniteList = <
           ...context,
           filters: {
             ...filters,
-            pageSize,
-            pageNumber: context.pageParam
+            page: context.pageParam,
+            size: pageSize
           }
         })
 
@@ -90,7 +90,7 @@ export const InfiniteList = <
     })
 
   const fullData =
-    data?.pages.flatMap((page) => page.pageElements) || EMPTY_ARRAY
+    data?.pages.flatMap((page) => page.content) || EMPTY_ARRAY
 
   // Without starting data from the server, the first page loads here.
   if (isPending) {
