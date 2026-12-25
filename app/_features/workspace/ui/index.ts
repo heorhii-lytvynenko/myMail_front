@@ -1,0 +1,1 @@
+export { WorkspaceAside } from './WorkspaceAside'

@@ -1,20 +1,25 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { cleanup, fireEvent, screen, waitFor } from '@testing-library/react'
+import { act, cleanup, fireEvent, screen, waitFor } from '@testing-library/react'
+import { renderToString } from 'react-dom/server'
+import { hydrateRoot } from 'react-dom/client'
+import { NextIntlClientProvider } from 'next-intl'
+import en from '../messages/en.json'
 import userEvent from '@testing-library/user-event'
 import '@testing-library/jest-dom/vitest'
-import { AuthForm } from '../app/_features/auth/AuthForm'
+import { AuthForm } from '../app/_features/auth/ui/AuthForm'
 import { ConnectGoogleButton } from '../app/_features/google-integration/ui/ConnectGoogleButton'
-import { LogoutButton } from '../app/_features/auth/LogoutButton'
+import { LogoutButton } from '../app/_features/auth/ui/LogoutButton'
 import { GMAIL_SCOPE } from '../app/_features/google-integration/contracts'
-import { AccountDashboard } from '../app/_features/dashboard/AccountDashboard'
-import { AccountFailure } from '../app/_features/auth/AccountFailure'
+import { AccountDashboard } from '../app/_features/dashboard/ui/AccountDashboard'
+import { WorkspaceLayout } from '../app/_features/workspace/ui/WorkspaceLayout'
+import { AccountFailure } from '../app/_features/auth/ui/AccountFailure'
 import { renderWithIntl as render } from './render'
 
-const navigation = vi.hoisted(() => ({ replace: vi.fn(), refresh: vi.fn() }))
-vi.mock('next/navigation', () => ({ useRouter: () => navigation }))
+const navigation = vi.hoisted(() => ({ replace: vi.fn(), refresh: vi.fn(), pathname: '/' }))
+vi.mock('next/navigation', () => ({ useRouter: () => navigation, usePathname: () => navigation.pathname }))
 const fetchMock = vi.fn<typeof fetch>()
-beforeEach(() => { vi.stubGlobal('fetch', fetchMock); fetchMock.mockReset(); navigation.replace.mockReset(); navigation.refresh.mockReset() })
+beforeEach(() => { vi.stubGlobal('fetch', fetchMock); fetchMock.mockReset(); navigation.replace.mockReset(); navigation.refresh.mockReset(); navigation.pathname = '/' })
 afterEach(() => { cleanup(); vi.unstubAllGlobals() })
 
 it.each(['login', 'register'] as const)('renders one complete %s form with masked passwords', mode => {
@@ -54,7 +59,7 @@ it('allows registration after correcting a mismatched confirmation', async () =>
   expect(fetchMock).not.toHaveBeenCalled()
   fireEvent.change(screen.getByLabelText('Confirm password'), { target: { value: 'long-password' } })
   fireEvent.submit(form)
-  await waitFor(() => expect(navigation.replace).toHaveBeenCalledWith('/account'))
+  await waitFor(() => expect(navigation.replace).toHaveBeenCalledWith('/'))
   expect(fetchMock).toHaveBeenCalledTimes(1)
   expect(fetchMock.mock.calls[0][0]).toBe('/api/auth/register')
 })
@@ -71,7 +76,7 @@ it('preserves locale and prevents simultaneous login submissions', async () => {
   expect(screen.getByLabelText('E-mail')).toBeDisabled()
   expect(screen.getByLabelText('Hasło')).toBeDisabled()
   finish(Response.json({ ok: true }))
-  await waitFor(() => expect(navigation.replace).toHaveBeenCalledWith('/pl/account'))
+  await waitFor(() => expect(navigation.replace).toHaveBeenCalledWith('/pl'))
   expect(JSON.parse(fetchMock.mock.calls[0][1]!.body as string).password).toBe(' password ')
 })
 it('recovers submission state and announces invalid credentials', async () => {
@@ -145,17 +150,22 @@ it('logs out through the same-origin endpoint and preserves locale', async () =>
 
 it('shows the signed-in account and a disabled Google action while integration is unavailable', () => {
   render(<AccountDashboard email="review@example.com" googleEnabled={false} />)
+  expect(screen.queryByRole('complementary')).not.toBeInTheDocument()
   expect(screen.getByRole('heading', { name: 'Dashboard' })).toBeVisible()
   expect(screen.getByText('review@example.com')).toBeVisible()
   expect(screen.getByRole('button', { name: 'Connect Google' })).toBeDisabled()
   expect(fetchMock).not.toHaveBeenCalled()
 })
 
-it('localizes the dashboard and preserves account navigation', async () => {
+it('localizes the shared workspace and preserves root navigation', async () => {
   fetchMock.mockResolvedValue(Response.json({ status: 'disconnected' }))
-  render(<AccountDashboard email="review@example.com" locale="pl" googleEnabled />, 'pl')
+  navigation.pathname = '/pl'
+  render(<WorkspaceLayout locale="pl"><AccountDashboard email="review@example.com" locale="pl" googleEnabled /></WorkspaceLayout>, 'pl')
+  expect(screen.getAllByRole('complementary')).toHaveLength(1)
   expect(screen.getByRole('heading', { name: 'Pulpit' })).toBeVisible()
-  expect(screen.getByRole('link', { name: 'Pulpit' })).toHaveAttribute('href', '/pl/account')
+  expect(screen.getByRole('link', { name: 'Pulpit' })).toHaveAttribute('href', '/pl')
+  expect(screen.getByRole('link', { name: 'Pulpit' })).toHaveAttribute('aria-current', 'page')
+  expect(screen.getByRole('link', { name: 'Wiadomo\u015bci' })).toHaveAttribute('href', '/pl/emails')
   expect(await screen.findByRole('button', { name: 'Połącz Google' })).toBeEnabled()
 })
 
@@ -202,4 +212,34 @@ it('explains a pending backend disconnection without exposing provider details',
   await userEvent.setup().click(await screen.findByRole('button', { name: 'Connect Google' }))
   expect(await screen.findByRole('alert')).toHaveTextContent('Gmail disconnection is still being completed.')
   expect(screen.getByRole('button', { name: 'Connect Google' })).toBeEnabled()
+})
+
+it('marks Emails active when the URL is /emails', () => {
+  navigation.pathname = '/emails'
+  render(<WorkspaceLayout><h1>Emails page</h1></WorkspaceLayout>)
+  expect(screen.getByRole('link', { name: 'Emails' })).toHaveAttribute('href', '/emails')
+  expect(screen.getByRole('link', { name: 'Emails' })).toHaveAttribute('aria-current', 'page')
+  expect(screen.getByRole('link', { name: 'Dashboard' })).not.toHaveAttribute('aria-current')
+  expect(screen.getAllByRole('main')).toHaveLength(1)
+})
+
+it('hydrates the dashboard loading state without duplicating the shared sidebar', async () => {
+  fetchMock.mockReturnValue(new Promise<Response>(() => {}))
+  const ui = <NextIntlClientProvider locale='en' messages={en} timeZone='UTC'>
+    <WorkspaceLayout><AccountDashboard email='review@example.com' googleEnabled /></WorkspaceLayout>
+  </NextIntlClientProvider>
+  const container = document.createElement('div')
+  container.innerHTML = renderToString(ui)
+  document.body.appendChild(container)
+  const onRecoverableError = vi.fn()
+  let root!: ReturnType<typeof hydrateRoot>
+  try {
+    await act(async () => { root = hydrateRoot(container, ui, { onRecoverableError }) })
+    expect(onRecoverableError).not.toHaveBeenCalled()
+    expect(container.querySelectorAll('aside')).toHaveLength(1)
+    expect(container.querySelector('[aria-labelledby="gmail-title"]')).toHaveAttribute('aria-busy', 'true')
+  } finally {
+    if (root) await act(async () => root.unmount())
+    container.remove()
+  }
 })

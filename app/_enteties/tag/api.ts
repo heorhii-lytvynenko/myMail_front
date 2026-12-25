@@ -1,4 +1,4 @@
-import { publicApiClient } from '@shared/lib/config'
+import { publicApiClient } from 'app/_enteties/http/client'
 import type {
   GetTagListParams,
   GetTagListResponse,

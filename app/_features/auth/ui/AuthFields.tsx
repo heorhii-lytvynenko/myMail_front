@@ -1,6 +1,6 @@
 import { useTranslations } from 'next-intl'
 import { Input, type InputProps } from '@shared/ui/Input'
-import type { AuthFieldErrors, AuthMode } from '../lib/useAuthForm'
+import type { AuthFieldErrors, AuthMode } from '../hooks'
 
 const fieldSlotProps: InputProps['slotProps'] = {
   root: { className: 'gap-2' },

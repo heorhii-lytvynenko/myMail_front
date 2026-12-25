@@ -1,5 +1,1 @@
-const title = 'Not found'
-
-export default function Page() {
-  return <h1>{title}</h1>
-}
+export { LocalizedNotFoundPage as default } from 'app/_pages/not-found'

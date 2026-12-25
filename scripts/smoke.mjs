@@ -44,7 +44,7 @@ try {
       assert.equal([...html.matchAll(/<form\b/g)].length, 1)
     })
   }
-  for (const [path, target] of [['/', '/login'], ['/account', '/login'], ['/pl/account', '/pl/login']]) {
+  for (const [path, target] of [['/', '/login'], ['/emails', '/login'], ['/pl', '/pl/login'], ['/pl/emails', '/pl/login'], ['/account', '/'], ['/pl/account', '/pl']]) {
     await check(`unauthenticated redirect ${path}`, async () => {
       const response = await request(path)
       assert.equal(response.status, 307)

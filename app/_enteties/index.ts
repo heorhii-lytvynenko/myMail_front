@@ -1,1 +1,1 @@
-export * from './account'
+export * from 'app/_enteties/account'

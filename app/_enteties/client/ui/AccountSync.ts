@@ -1,5 +1,5 @@
 import { useCallback } from 'react'
-import { useSessionExpiry } from 'app/_features/auth/useSessionExpiry'
+import { useSessionExpiry } from 'app/_features/auth/hooks'
 import { useAccountStore } from '../providers'
 
 export const AccountSync = () => {

@@ -1,0 +1,5 @@
+export { AuthPage } from './AuthPage'
+export { default as LoginPage } from './LoginPage'
+export { default as RegisterPage } from './RegisterPage'
+export { default as LocalizedLoginPage } from './LocalizedLoginPage'
+export { default as LocalizedRegisterPage } from './LocalizedRegisterPage'

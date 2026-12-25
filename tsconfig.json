@@ -38,7 +38,7 @@
 				"app/_widgets/*"
 			],
 			"@pages/*": [
-				"app/(pages)/*"
+				"app/_pages/*"
 			],
       "@app/*": [
         "app/*"

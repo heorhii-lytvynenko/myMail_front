@@ -1,5 +1,5 @@
-import { userApiClient } from '@shared/lib/config'
-import type { FetchOptions, FetchParams } from '@shared/lib/utils'
+import { userApiClient } from 'app/_enteties/http/client'
+import type { FetchOptions, FetchParams } from 'app/_enteties/http/lib'
 import type {
   CompleteOnboardingCompanyBody,
   CompleteOnboardingProfileBody,

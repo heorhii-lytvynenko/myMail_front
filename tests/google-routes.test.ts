@@ -98,7 +98,7 @@ describe('Google callback', () => {
     fetchMock.mockResolvedValue(Response.json(connected))
     const response = await callback(callbackRequest())
     expect(response.status).toBe(303)
-    expect(response.headers.get('location')).toBe(`${origin}/pl/account?google=connected`)
+    expect(response.headers.get('location')).toBe(`${origin}/pl?google=connected`)
     expect(response.headers.get('Referrer-Policy')).toBe('no-referrer')
     expect(response.cookies.get(googleCookieName())?.maxAge).toBe(0)
     expect(fetchMock.mock.calls[0][0]).toBe('https://backend.example/integrations/google/complete')
@@ -108,7 +108,7 @@ describe('Google callback', () => {
     saveTransaction()
     fetchMock.mockResolvedValue(Response.json({ status: 'connected', email: null }))
     const response = await callback(callbackRequest())
-    expect(response.headers.get('location')).toBe(`${origin}/pl/account?google=connected`)
+    expect(response.headers.get('location')).toBe(`${origin}/pl?google=connected`)
     expect(response.cookies.get(googleCookieName())?.maxAge).toBe(0)
   })
   it('does not accept a disconnected completion as successful authorization', async () => {
@@ -130,7 +130,7 @@ describe('Google callback', () => {
   it('handles cancellation after validating the transaction', async () => {
     saveTransaction()
     const response = await callback(callbackRequest(`error=access_denied&state=${oauthState}`))
-    expect(response.headers.get('location')).toBe(`${origin}/pl/account?google=cancelled`)
+    expect(response.headers.get('location')).toBe(`${origin}/pl?google=cancelled`)
     expect(response.cookies.get(googleCookieName())?.maxAge).toBe(0)
     expect(fetchMock).not.toHaveBeenCalled()
   })

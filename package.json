@@ -10,7 +10,7 @@
     "typecheck": "next typegen && tsc --noEmit --incremental false",
     "test": "vitest run",
     "test:watch": "vitest",
-    "lint:auth": "eslint app/_features/auth app/_features/google-integration app/api app/account \"app/(guest)\" \"app/[locale]\" app/page.tsx app/error.tsx app/layout.tsx proxy.ts app/_shared/lib/utils/fetch.ts app/_shared/lib/config/fetch.ts app/_shared/lib/schemas/validators.ts app/_enteties/server app/_enteties/onboarding/server app/_enteties/account/client/ui/AccountSync.ts app/_enteties/client/ui/AccountSync.ts tests scripts/smoke.mjs vitest.config.mts --no-cache",
+    "lint:auth": "eslint app/_features app/_pages app/_enteties/auth app/_enteties/http app/_enteties/google-integration app/api app/account \"app/(guest)\" \"app/[locale]\" \"app/(workspace)\" app/_shared/lib/navigation.ts app/error.tsx app/layout.tsx proxy.ts app/_shared/lib/utils/fetch.ts app/_shared/lib/config/fetch.ts app/_shared/lib/schemas/validators.ts app/_enteties/server app/_enteties/onboarding/server app/_enteties/account/client/ui/AccountSync.ts app/_enteties/client/ui/AccountSync.ts tests scripts/smoke.mjs vitest.config.mts --no-cache",
     "test:smoke": "node scripts/smoke.mjs"
   },
   "dependencies": {

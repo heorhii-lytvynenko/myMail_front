@@ -55,6 +55,8 @@
 		"googleDisconnectPending": "Odłączanie Gmaila jeszcze trwa. Poczekaj i spróbuj ponownie."
 	},
 	"dashboard": {
+		"emails": "Wiadomości",
+		"emailsPlaceholder": "Twoja przestrzeń pocztowa jest gotowa. Lista wiadomości pojawi się wkrótce.",
 		"dashboard": "Pulpit",
 		"navigation": "Nawigacja przestrzeni",
 

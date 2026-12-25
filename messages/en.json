@@ -55,6 +55,8 @@
 		"googleDisconnectPending": "Gmail disconnection is still being completed. Please wait and try again."
 	},
 	"dashboard": {
+		"emails": "Emails",
+		"emailsPlaceholder": "Your emails workspace is ready. Email listing is coming soon.",
 		"dashboard": "Dashboard",
 		"navigation": "Workspace navigation",
 

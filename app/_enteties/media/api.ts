@@ -1,4 +1,4 @@
-import { userApiClient } from '@shared/lib/config'
+import { userApiClient } from 'app/_enteties/http/client'
 import { toFormData } from '@shared/lib/utils'
 import type {
   GetMediaByIdResponse,

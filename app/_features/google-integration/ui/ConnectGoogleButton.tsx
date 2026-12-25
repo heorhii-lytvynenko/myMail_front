@@ -5,7 +5,7 @@ import { Button } from '@shared/ui/Button'
 import { Card } from '@shared/ui/Card'
 import { ErrorMessage } from '@shared/ui/ErrorMessage'
 import { Spinner } from '@shared/ui/Spinner'
-import { useGoogleConnection } from '../lib/useGoogleConnection'
+import { useGoogleConnection } from '../hooks'
 
 export function ConnectGoogleButton({ locale, enabled, result }: {
   locale?: AppLocale
@@ -37,10 +37,10 @@ export function ConnectGoogleButton({ locale, enabled, result }: {
     </Card.Title>
     {enabled && callbackNotice && <p role='status' className='text-sm text-muted'>{callbackNotice}</p>}
     {notice && <p role='status' className='text-sm text-success'>{notice}</p>}
-    {statusMessage && <p role='status' className='flex items-center gap-2 text-sm text-muted'>
+    {statusMessage && <div role='status' className='flex items-center gap-2 text-sm text-muted'>
       {checking && <Spinner aria-hidden='true' className='text-accent' />}
       {statusMessage}
-    </p>}
+    </div>}
     {canDisconnect && <p className='text-sm font-medium wrap-anywhere'>
       {status.email ?? dashboard('emailUnavailable')}
     </p>}

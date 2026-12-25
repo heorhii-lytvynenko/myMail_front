@@ -1,5 +1,5 @@
 import 'server-only'
-import { backendUrl, getSessionToken } from 'app/_features/auth/session'
+import { backendUrl, getSessionToken } from 'app/_enteties/auth/server'
 import { onboardingApi } from '../api'
 
 export const getOnboardingStateServer = async () => {
