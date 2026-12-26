@@ -12,6 +12,8 @@ The browser uses the same-origin Next.js routes below. Next.js calls the backend
 | `GET /api/integrations/google/callback` | Validates the browser transaction, then `POST /integrations/google/complete` |
 | `GET /api/integrations/google/status` | `GET /integrations/google/status` |
 | `POST /api/integrations/google/disconnect` | `DELETE /integrations/google` |
+| `GET /api/user/emails` | `GET /integrations/google/emails` |
+| `POST /api/user/emails/sync` | `POST /integrations/google/emails/sync` |
 
 ## Payload compatibility
 
@@ -33,4 +35,4 @@ The retired backend `GET /integrations/google/connect` and `GET /integrations/go
 https://my-mail-front.vercel.app/api/integrations/google/callback
 ```
 
-No Gmail message endpoint is implemented in this frontend update.
+The emails route returns cached emails, newest first, and accepts `after` (the id of the last email you have) and `size`. Its `nextCursor` is the next `after`, or null when no more emails are cached. The sync route copies emails from Gmail into the cache and accepts `direction`: `NEWEST` or `OLDER`. There is no route for a single email yet.

@@ -8,13 +8,13 @@ import { Logo } from '@shared/ui/Logo'
 import { WorkspaceAside } from './WorkspaceAside'
 
 export function WorkspaceLayout({ children, locale }: { children: ReactNode; locale?: AppLocale }) {
-  const t = useTranslations('dashboard')
+  const t = useTranslations('workspace.navigation')
 
   return <div className='flex min-h-dvh flex-col bg-background'>
     <header className='border-b border-panelBorder bg-panel'>
       <Container className='flex-row items-center gap-6 py-4'>
         <Logo href={workspacePath('dashboard', locale)} />
-        <nav className='ml-auto flex items-center gap-4' aria-label={t('navigation')}>
+        <nav className='ml-auto flex items-center gap-4' aria-label={t('label')}>
           <LogoutButton locale={locale} variant='secondary' />
         </nav>
       </Container>

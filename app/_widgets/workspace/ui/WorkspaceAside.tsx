@@ -8,10 +8,10 @@ import { stripDefaultLocale, workspacePath } from '@shared/lib/navigation'
 
 export function WorkspaceAside({ locale }: { locale?: AppLocale }) {
   const pathname = stripDefaultLocale(usePathname())
-  const t = useTranslations('dashboard')
+  const t = useTranslations('workspace.navigation')
 
   return <aside className='w-32 shrink-0 border-r border-panelBorder bg-panel p-3 sm:w-60 sm:p-4'>
-    <nav className='space-y-2' aria-label={t('navigation')}>
+    <nav className='space-y-2' aria-label={t('label')}>
       {(['dashboard', 'emails'] as const).map(page => {
         const href = workspacePath(page, locale)
         const active = pathname === href
