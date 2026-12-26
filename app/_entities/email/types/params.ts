@@ -1,11 +1,14 @@
-import type { z } from "zod";
-import { PaginationSchema, QueryEnum } from "@shared/lib/schemas";
+import { z } from "zod";
+import { QueryNumber, QueryString } from "@shared/lib/schemas";
 import { createParamSchema } from "@shared/lib/utils";
-import { EMAIL_LIST_SORT_OPTIONS_IDS } from "./sort";
 
 export const emailListParams = createParamSchema({
-	...PaginationSchema.shape,
-	sort: QueryEnum(EMAIL_LIST_SORT_OPTIONS_IDS)
+	after: QueryString,
+	size: QueryNumber
 })
 
 export type GetEmailListParams = z.infer<typeof emailListParams.Schema>
+
+export const emailSyncDirectionSchema = z.enum(['NEWEST', 'OLDER'])
+
+export type EmailSyncDirection = z.infer<typeof emailSyncDirectionSchema>

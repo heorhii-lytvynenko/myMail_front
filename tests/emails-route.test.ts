@@ -4,7 +4,6 @@ import { getEmails } from '@features/emails/server'
 
 const origin = 'https://frontend.example'
 const backend = 'https://backend.example'
-const page = { size: 10, number: 1, totalElements: 12, totalPages: 2 }
 
 const cookieJar = vi.hoisted(() => new Map<string, string>())
 vi.mock('next/headers', () => ({
@@ -30,13 +29,13 @@ afterEach(() => { vi.unstubAllEnvs(); vi.unstubAllGlobals() })
 
 it('returns one page of emails in the backend format', async () => {
   const email = { id: 'mail-1', threadId: 't', from: 'a@example.com', to: null, subject: 'Hi', receivedAt: '2026-12-25T10:00:00.123456Z' }
-  fetchMock.mockResolvedValue(Response.json({ content: [{ ...email, secret: 'hidden' }], page }))
-  const response = await get('?page=1&size=10&sort=receivedAt,desc&other=x')
-  expect(await response.json()).toEqual({ content: [{ ...email, snippet: null }], page })
+  fetchMock.mockResolvedValue(Response.json({ content: [{ ...email, secret: 'hidden' }], nextCursor: 'mail-1' }))
+  const response = await get('?after=mail-0&size=10&other=x')
+  expect(await response.json()).toEqual({ content: [{ ...email, snippet: null }], nextCursor: 'mail-1' })
   const [url, options] = fetchMock.mock.calls[0]
   const sent = new URL(String(url))
   expect(sent.origin + sent.pathname).toBe(`${backend}/integrations/google/emails`)
-  expect(Object.fromEntries(sent.searchParams)).toEqual({ page: '1', size: '10', sort: 'receivedAt,desc' })
+  expect(Object.fromEntries(sent.searchParams)).toEqual({ after: 'mail-0', size: '10' })
   expect(new Headers(options?.headers).get('authorization')).toBe('Bearer session-token')
 })
 

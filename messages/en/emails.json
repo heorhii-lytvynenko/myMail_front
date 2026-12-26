@@ -1,8 +1,20 @@
 {
   "title": "Emails",
-  "placeholder": "Your emails workspace is ready. Email listing is coming soon.",
   "row": {
     "unknownSender": "Unknown sender",
     "noSubject": "No subject"
+  },
+  "list": {
+    "loading": "Loading your emails…",
+    "empty": "No emails yet",
+    "error": "We could not load your emails.",
+    "notConnected": "Connect Gmail on the dashboard to see your emails here.",
+    "syncError": "We could not check for new emails.",
+    "loadingMore": "Loading more emails…",
+    "loadMoreError": "We could not load more emails."
+  },
+  "sync": {
+    "loading": "Getting your emails from Gmail…",
+    "failed": "We could not get all your emails from Gmail."
   }
 }

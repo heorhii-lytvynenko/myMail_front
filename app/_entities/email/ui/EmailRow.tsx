@@ -15,7 +15,7 @@ export const EmailRow: React.FC<Props> = ({ email }) => {
 	return (
 		<Card
 			size='sm'
-			className='h-18 px-3 py-1.5'
+			className='min-h-18 px-3 py-1.5'
 			slotProps={{ content: { className: 'min-w-0 flex-row items-center' } }}
 		>
 			<Avatar fallback={email.from ?? '?'} className='size-9' />

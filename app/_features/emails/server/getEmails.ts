@@ -13,7 +13,7 @@ const FAILURE_CODES: Record<number, string> = {
   503: 'GOOGLE_UNAVAILABLE'
 }
 
-function emailsFailure(response: Response) {
+export function emailsFailure(response: Response) {
   if (response.status === 401) return clearGoogleTransaction(clearSession(privateJson({ code: 'SESSION_EXPIRED' }, 401)))
   const code = FAILURE_CODES[response.status]
   // Only fixed codes reach the browser, never backend descriptions.

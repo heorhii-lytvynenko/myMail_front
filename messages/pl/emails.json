@@ -1,8 +1,20 @@
 {
   "title": "Wiadomości",
-  "placeholder": "Twoja przestrzeń pocztowa jest gotowa. Lista wiadomości pojawi się wkrótce.",
   "row": {
     "unknownSender": "Nieznany nadawca",
     "noSubject": "Brak tematu"
+  },
+  "list": {
+    "loading": "Ładujemy Twoje wiadomości…",
+    "empty": "Nie ma jeszcze wiadomości",
+    "error": "Nie udało się załadować wiadomości.",
+    "notConnected": "Połącz Gmaila w panelu, aby zobaczyć tutaj swoje wiadomości.",
+    "syncError": "Nie udało się sprawdzić nowych wiadomości.",
+    "loadingMore": "Ładujemy więcej wiadomości…",
+    "loadMoreError": "Nie udało się załadować więcej wiadomości."
+  },
+  "sync": {
+    "loading": "Pobieramy Twoje wiadomości z Gmaila…",
+    "failed": "Nie udało się pobrać wszystkich wiadomości z Gmaila."
   }
 }

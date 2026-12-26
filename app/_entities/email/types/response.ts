@@ -1,4 +1,12 @@
-import type { PaginatedResponse } from "@shared/types";
 import type { Email } from "./model";
 
-export type GetEmailListResponse = PaginatedResponse<Email>
+export interface GetEmailListResponse {
+	content: Email[]
+	nextCursor: string | null
+}
+
+export interface SyncEmailsResponse {
+	savedCount: number
+	hasNewer: boolean
+	hasOlder: boolean
+}

@@ -1,6 +1,6 @@
 import { z } from "zod";
 import type { DateTime } from "@shared/types";
-import type { GetEmailListResponse } from "./response";
+import type { GetEmailListResponse, SyncEmailsResponse } from "./response";
 
 const nullableText = z.string().nullish().transform((v) => v ?? null)
 
@@ -16,10 +16,11 @@ const emailSchema = z.object({
 
 export const emailListResponseSchema: z.ZodType<GetEmailListResponse> = z.object({
 	content: z.array(emailSchema),
-	page: z.object({
-		size: z.number().int().min(1),
-		number: z.number().int().min(0),
-		totalElements: z.number().int().min(0),
-		totalPages: z.number().int().min(0)
-	})
+	nextCursor: nullableText
+})
+
+export const syncEmailsResponseSchema: z.ZodType<SyncEmailsResponse> = z.object({
+	savedCount: z.number().int().min(0),
+	hasNewer: z.boolean(),
+	hasOlder: z.boolean()
 })
